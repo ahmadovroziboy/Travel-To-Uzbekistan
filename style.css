@@ -1,0 +1,484 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #eef2f5;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Sayt ochilganda ishlash uchun animatsiya */
+@keyframes pageLoad {
+    0% { opacity: 0; transform: scale(0.95) translateY(30px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.container {
+    position: relative;
+    width: 1000px;
+    max-width: 95vw;
+    height: 600px;
+    background: #fff;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    animation: pageLoad 1s cubic-bezier(0.23, 1, 0.320, 1) forwards;
+}
+
+.slide .item {
+    position: absolute;
+    top: 50%;
+    transform: translate(0, -50%);
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    background-position: center;
+    background-size: cover;
+    display: inline-block;
+    transition: 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Asosiy ko'rinib turgan karta */
+.slide .item:nth-child(1),
+.slide .item:nth-child(2) {
+    top: 0;
+    left: 0;
+    transform: translate(0, 0);
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: none;
+    z-index: 1;
+}
+
+/* 3-chi va 4-chi kartalar (O'ng tomonda 2 ta kichikroq bo'lib turadi) */
+.slide .item:nth-child(3) {
+    width: 140px; /* Balandligi va eni kichraytirildi */
+    height: 200px;
+    left: calc(100% - 330px); /* O'rni to'g'irlandi */
+    z-index: 10;
+}
+
+.slide .item:nth-child(4) {
+    width: 140px;
+    height: 200px;
+    left: calc(100% - 170px);
+    z-index: 9;
+}
+
+/* Qolganlari yashirin */
+.slide .item:nth-child(n+5) {
+    width: 140px;
+    height: 200px;
+    left: calc(100% - 50px);
+    opacity: 0;
+    z-index: 8;
+}
+
+/* Matnlar */
+.item .content {
+    position: absolute;
+    top: 50%;
+    left: 80px;
+    width: 450px;
+    max-width: 80%;
+    text-align: left;
+    color: #fff;
+    transform: translate(0, -50%);
+    display: none;
+    z-index: 11;
+}
+
+.slide .item:nth-child(2) .content {
+    display: block;
+}
+
+.content .name {
+    font-size: 50px;
+    text-transform: uppercase;
+    font-weight: 800;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+    opacity: 0;
+    animation: animate 1s ease-in-out 1 forwards;
+}
+
+.content .description {
+    margin-top: 10px;
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.3s 1 forwards;
+}
+
+/* Oq Suyuqlik effekti (Glassmorphism) */
+.content .extra-info {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+    font-size: 15px;
+    line-height: 1.6;
+    /* Glassmorphism fon */
+    /* background: rgba(255, 255, 255, 0.25); */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    padding: 0;
+    border-radius: 15px;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Ochilgandagi holat */
+.container.show-detail .slide .item:nth-child(2) .content .extra-info {
+    max-height: 250px;
+    overflow-y: auto; /* Matn ko'paysa scroll chiqadi */
+    opacity: 1;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.content .extra-info::-webkit-scrollbar {
+    width: 6px; /* Scrollning qalinligi */
+}
+
+.content .extra-info::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1); 
+    border-radius: 10px;
+    margin: 10px 0; /* Tepadan va pastdan ozgina joy tashlash */
+}
+
+.content .extra-info::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.5); 
+    border-radius: 10px;
+}
+
+.content .extra-info::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.8); /* Miconka borganda yorqinlashadi */
+}
+
+/* Dumaloq See More tugmasi */
+.content button {
+    padding: 12px 30px;
+    border: none;
+    cursor: pointer;
+    border-radius: 50px; /* To'liq dumaloq (pill shape) */
+    background: #fff;
+    color: #333;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.6s 1 forwards;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    margin-top: 10px;
+}
+
+.content button:hover {
+    background: #ffcc00;
+    transform: translateY(-2px);
+}
+
+.container.show-detail .slide .item:nth-child(2) .content button {
+    background: #ff4757;
+    color: #fff;
+}
+
+@keyframes animate {
+    from { opacity: 0; transform: translate(0, 50px); filter: blur(5px); }
+    to { opacity: 1; transform: translate(0, 0); filter: blur(0); }
+}
+
+/* Navigatsiya tugmalari */
+.button-box {
+    position: absolute;
+    bottom: 30px;
+    right: 330px; /* Kichik kartalarga moslashtirildi */
+    z-index: 100;
+}
+
+.button-box button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.6);
+    color: #333;
+    margin: 0 5px;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.button-box button:hover {
+    background: #fff;
+}
+
+.container.show-detail .button-box {
+    opacity: 0;
+    pointer-events: none;
+}
+.container.show-detail .slide .item:nth-child(3),
+.container.show-detail .slide .item:nth-child(4) {
+    transform: translate(20px, -50%) scale(0.8);
+    filter: blur(8px) brightness(0.5);
+    opacity: 0;
+}
+
+/* OFFCANVAS & DEV BUTTON STYLES */
+.dev-btn {
+    position: fixed;
+    top: 25px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: #fff;
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: 0.3s;
+    animation: pageLoad 1.2s forwards;
+}
+
+.dev-btn:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+.offcanvas-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s;
+}
+
+.offcanvas-panel {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 320px;
+    height: 100%;
+    background: #fff;
+    z-index: 1002;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    transition: 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.offcanvas-active .offcanvas-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.offcanvas-active .offcanvas-panel {
+    right: 0;
+}
+
+.offcanvas-header {
+    padding: 25px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.offcanvas-header h3 {
+    font-size: 20px;
+    color: #333;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: #888;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover { color: #ff4757; }
+
+.offcanvas-body {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.dev-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #eef2f5;
+    color: #6e8efb;
+    font-size: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px;
+}
+
+.offcanvas-body h4 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+.offcanvas-body p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 50px;
+    margin-bottom: 15px;
+    color: #fff;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.social-links .tg { background: #0088cc; }
+.social-links .insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.social-links a:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+/* RESPONSIVE DIZAYN    */
+
+@media (max-width: 768px) {
+    .container {
+        width: 100%;
+        /* Balandlik xunuk cho'zilib ketmasligi uchun */
+        height: 75vh; 
+        max-height: 650px; 
+        min-height: 500px;
+        border-radius: 25px;
+    }
+    
+    .item .content {
+        left: 20px;
+        width: calc(100% - 40px);
+        top: 35%;
+    }
+
+    .content .name { font-size: 30px; }
+    .content .description { font-size: 14px; }
+    
+    /* Telefonda faqat bitta kichik rasm ko'rinib turishi yaxshiroq, 2 tasi sig'maydi */
+    .slide .item:nth-child(3) {
+        width: 90px;
+        height: 130px;
+        left: auto;
+        right: 20px;
+        top: auto;
+        bottom: 20px;
+        transform: none;
+    }
+    
+    /* 4-chi rasmni telefonda yashiramiz */
+    .slide .item:nth-child(4) {
+        opacity: 0;
+        pointer-events: none;
+    }
+    
+    .button-box {
+        right: auto;
+        left: 20px; /* Tugmalarni chap burchakka o'tkazamiz */
+        bottom: 20px;
+    }
+
+    .container.show-detail .slide .item:nth-child(3) {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    
+    .dev-btn {
+        top: 15px;
+        right: 15px;
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+}
+
+/* Rasmlarni dumaloq konteynerga moslashtirish */
+.dev-btn img,
+.dev-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Rasm nisbatini buzmasdan to'ldiradi */
+    border-radius: 50%; /* To'liq dumaloq qiladi */
+}
+
+/* Avatar atrofidagi ortiqcha fonni olib tashlash */
+.dev-avatar {
+    background: transparent; 
+}
+
+/* Interactions (Layk va Views) */
+.interactions {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    opacity: 0;
+    animation: animate 1s ease-in-out 0.8s 1 forwards;
+}
+
+.stat-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* background: rgba(255, 255, 255, 0.2); */
+    padding: 8px 15px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    font-size: 15px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.stat-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.view-btn {
+    cursor: default; /* View tugmasi faqat ma'lumot uchun */
+}
+
+.like-btn i {
+    transition: 0.3s;
+}
+
+/* Layk bosilganda qizarishi va kattalashishi */
+.like-btn.liked i {
+    color: #ff4757;
+    transform: scale(1.2);
+}
